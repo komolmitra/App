@@ -1,7 +1,14 @@
+<?php
+use App\Models\CreateCategory;
+use App\Models\UnitCreate;
+ $categories = CreateCategory::all();
+ $unit = UnitCreate::all();
+?>
+
 @extends('home')
 
 @section('cateContent')
-<form action="">
+<form action="{{route('productCreateFT')}}" method="POST">
 
     
         <div class = "container py-4 bg-primary">
@@ -12,7 +19,7 @@
                           <span>Date</span>
                       </div>
                       <div class="col-6">
-                          <input class="form-control" type="date" placeholder="Enter Category" aria-label="default input example">
+                          <input class="form-control" type="date" name="dateDate" placeholder="Enter Date" aria-label="default input example">
                       </div> 
 
                     </div>
@@ -25,7 +32,12 @@
                           <span>Category Name</span>
                       </div>
                       <div class="col-6">
-                          <input class="form-control" type="text" placeholder="Enter Category" aria-label="default input example">
+                          <select class="col-12 p-2" name="categoryName">
+                            <option>select</option>
+                            @foreach ($categories as $key => $cat)
+                            <option>{{ $cat->categoryName }}</option>
+                            @endforeach
+                          </select>
                       </div> 
 
                     </div>
@@ -37,7 +49,7 @@
                           <span>Product name</span>
                       </div>
                       <div class="col-6">
-                          <input class="form-control" type="text" placeholder="Enter product" aria-label="default input example">
+                          <input class="form-control" type="text" name="productName" placeholder="Enter product" aria-label="default input example">
                       </div> 
 
                       
@@ -53,13 +65,31 @@
                           <span>Unit</span>
                       </div>
                       <div class="col-6">
-                          <input class="form-control" type="text" placeholder="Enter Category" aria-label="default input example">
+                          <select class="col-12 p-2" name="unitName">
+                            <option>select</option>
+                            @foreach ($unit as $key => $unit1)
+                            <option>{{$unit1->unitName}}</option>
+                            @endforeach
+                          </select>
+                      </div>
+                    </div>
+                       <!-- category name end-->
+
+
+                       <!-- price name start-->
+
+                    <div class = "row align-items-center pb-3">
+                      <div class="col-3 text-center">
+                          <span>Price</span>
+                      </div>
+                      <div class="col-6">
+                          <input class="form-control" type="text" name="price" placeholder="Enter Price" aria-label="default input example">
                       </div> 
                             <div class= "col-3 text-center">
                           <input type = "submit" value = "submit" class = "p-2">
                       </div>
                     </div>
-                       <!-- category name end-->
+                       <!-- price name end-->
 
         </div>
 

@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
   <head>
@@ -67,7 +70,7 @@
                                     <li><a href="{{route('productCreate')}}">Create Product</a></li>
                                     <li><a href="#">Product list</a></li>
                                     <li><a href="{{route('unitcreate')}}">Create Unit</a></li>
-                                    <li><a href="#">Unit list</a></li>
+                                    <li><a href="{{route('unitList')}}">Unit list</a></li>
                                 </ul>
                           </li>
                             

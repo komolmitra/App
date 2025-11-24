@@ -9,4 +9,8 @@ class productController extends Controller
     public function productCreate(){
         return view('productCreate');
     }
+
+    public function productCreateF(Request $request){
+        return $request->dateDate;
+    }
 }

@@ -1,9 +1,9 @@
 @extends('home')
 
 @section('cateContent')
-<form action="">
+<form action="{{ route('unitcreateFt') }}" method = "POST">
 
-    
+    @csrf
         <div class = "container py-4 bg-primary">
 
                     <div class = "row align-items-center">
@@ -11,7 +11,7 @@
                           <span>Unit</span>
                       </div>
                       <div class="col-6">
-                          <input class="form-control" type="text" placeholder="Enter Unit" aria-label="default input example">
+                          <input class="form-control" type="text" name = "unitName" placeholder="Enter Unit" aria-label="default input example">
                       </div> 
 
                       <div class= "col-3 text-center">
@@ -22,5 +22,11 @@
         </div>
 
 </form>
+
+@if(session('success'))
+<script>
+    alert("{{session('success')}}")
+</script>
+@endif
 
 @endsection
