@@ -8,7 +8,7 @@
 
                     <div class = "row align-items-center">
                       <div class="col-3 text-center">
-                          <span>Unit</span>
+                          <span>Entry unit</span>
                       </div>
                       <div class="col-6">
                           <input class="form-control" type="text" name = "unitName" placeholder="Enter Unit" aria-label="default input example">

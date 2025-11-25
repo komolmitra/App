@@ -10,13 +10,14 @@ use App\Models\UnitCreate;
 @section('cateContent')
 <form action="{{route('productCreateFT')}}" method="POST">
 
+  @csrf
     
         <div class = "container py-4 bg-primary">
 
                     <!-- date name start-->
                      <div class = "row align-items-center pb-3">
                       <div class="col-3 text-center">
-                          <span>Date</span>
+                          <span>Entry date</span>
                       </div>
                       <div class="col-6">
                           <input class="form-control" type="date" name="dateDate" placeholder="Enter Date" aria-label="default input example">
@@ -62,7 +63,7 @@ use App\Models\UnitCreate;
 
                     <div class = "row align-items-center pb-3">
                       <div class="col-3 text-center">
-                          <span>Unit</span>
+                          <span>Entry unit</span>
                       </div>
                       <div class="col-6">
                           <select class="col-12 p-2" name="unitName">
@@ -80,7 +81,7 @@ use App\Models\UnitCreate;
 
                     <div class = "row align-items-center pb-3">
                       <div class="col-3 text-center">
-                          <span>Price</span>
+                          <span>Entry price</span>
                       </div>
                       <div class="col-6">
                           <input class="form-control" type="text" name="price" placeholder="Enter Price" aria-label="default input example">
@@ -94,5 +95,12 @@ use App\Models\UnitCreate;
         </div>
 
 </form>
+
+@if(session('success'))
+
+<script>
+  alert("{{ session('success') }}");
+</script>
+@endif
 
 @endsection

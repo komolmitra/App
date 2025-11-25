@@ -68,7 +68,7 @@
                                     <li><a href="{{route('categoryCreate')}}">Create Category</a></li>
                                     <li><a href="{{ route('categoryLt1') }}">Category list</a></li>
                                     <li><a href="{{route('productCreate')}}">Create Product</a></li>
-                                    <li><a href="#">Product list</a></li>
+                                    <li><a href="{{route('productListFT')}}">Product list</a></li>
                                     <li><a href="{{route('unitcreate')}}">Create Unit</a></li>
                                     <li><a href="{{route('unitList')}}">Unit list</a></li>
                                 </ul>

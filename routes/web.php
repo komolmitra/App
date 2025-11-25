@@ -7,6 +7,7 @@ use App\Http\Controllers\productController;
 use App\Http\Controllers\unitController;
 use App\Http\Controllers\categoryListController;
 use App\Http\Controllers\unitListController;
+use App\Http\Controllers\productListController;
 
 
 Route::get('/', function () {
@@ -28,6 +29,7 @@ Route::post("/unitCreate", [unitController::class, 'unitcreateF'])->name('unitcr
 Route::get("/unitList", [unitListController::class, 'unitListF'])->name('unitList');
 
 Route::post("/productCreate", [productController::class, 'productCreateF'])->name('productCreateFT');
+Route:: get("/productList", [productListController::class, 'productListF'])->name('productListFT');
 
 
 

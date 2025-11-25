@@ -1,7 +1,7 @@
 @extends('home')
 
 @section('cateContent')
-<form action="{{ route('categoryFt') }}" method="POST">
+<form action="{{ route('categoryFt') }}" method = "POST">
 @csrf
     
         <div class = "container py-4 bg-primary">
