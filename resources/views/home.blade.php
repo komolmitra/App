@@ -66,7 +66,7 @@
                                 <a href="#" class="submenu-toggle">Setting</a>
                                 <ul class="submenu">
                                     <li><a href="{{route('categoryCreate')}}">Create Category</a></li>
-                                    <li><a href="{{ route('categoryLt1') }}">Category list</a></li>
+                                    <li><a href="{{route('categoryLt1') }}">Category list</a></li>
                                     <li><a href="{{route('productCreate')}}">Create Product</a></li>
                                     <li><a href="{{route('productListFT')}}">Product list</a></li>
                                     <li><a href="{{route('unitcreate')}}">Create Unit</a></li>
@@ -100,8 +100,12 @@
 
 
 <div class = "mainContainer">
+ 
+
 
 @yield('cateContent')
+@include('sweetalert::alert')
+
 
 </div>
   

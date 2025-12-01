@@ -20,8 +20,8 @@
                                     <th>Price</th>
                                     <th>Balance</th>
                                     <th>Status</th>
-                                    <th>Edit</th>
-                                    <th>Delete</th>
+                                    <th>Action</th>
+                                    
                                     
                                 </tr>       
                             </thead>
@@ -39,8 +39,12 @@
                                     <td>{{$product1->balance}}</td>
                                     <td>{{$product1->status == 1 ? 'Active' : 'Inactive'}}</td>
                                    
-                                    <td><button class="btn p-1 btn-primary color-white">Edit</button></td>
-                                    <td><button class="btn p-1 btn-danger">Delete</button></td>
+                                    <td>
+                                        <a href="product.edit" class="btn p-1 btn-primary color-white">Edit</a>
+
+                                        <a href="product.destroy" class="btn p-1 btn-danger">Delete</a>
+                                    </td>
+                                    
                                 </tr>
 
                                 @endforeach

@@ -8,7 +8,10 @@ use App\Http\Controllers\unitController;
 use App\Http\Controllers\categoryListController;
 use App\Http\Controllers\unitListController;
 use App\Http\Controllers\productListController;
+use App\Http\Controllers\CategoryController1;
 
+
+   
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,6 +20,8 @@ Route::get('/', function () {
 
 Route::get('login', [courseComtroller::class, 'loginFunction'])->name('loginFunction');
 Route::post('login', [courseComtroller::class, 'dataMatch'])->name('submit.form');
+
+Route::middleware('checklogin')->group(function () {
 
 Route::get("/home", [courseComtroller::class, 'home'])->name('home1');
 Route::get("/categoryCreate", [categoryCotroller::class, 'categoryCreate'])->name('categoryCreate');
@@ -33,3 +38,5 @@ Route:: get("/productList", [productListController::class, 'productListF'])->nam
 
 
 
+Route::resource('category', CategoryController1::class);
+});

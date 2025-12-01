@@ -3,7 +3,10 @@ namespace App\Http\Controllers;
 use App\Models\CreateCategory;
 
 
+use Illuminate\Console\View\Components\Alert;
 use Illuminate\Http\Request;
+use Pest\ArchPresets\Php;
+use function Laravel\Prompts\alert;
 
 class categoryCotroller extends Controller
 {
@@ -23,12 +26,10 @@ class categoryCotroller extends Controller
       ]);
 
       return back()->with('success', 'Category created successfully!');
-
  
-
-     
-    
 }
+
+
 };
 
 
