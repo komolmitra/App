@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-class productController1 extends Controller
+use App\Models\CrudModel;
+use RealRashid\SweetAlert\Facades\Alert;
+class ProductController1 extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -41,9 +42,17 @@ class productController1 extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Request $request, string $id)
     {
-        //
+        // dd($request);
+
+        $single = CrudModel::findData('product', ['id' => $id]);
+
+        $data['alldata'] = $single;
+
+        // dd($data);
+
+        return view('editProduct', compact('data'));
     }
 
     /**
@@ -57,8 +66,16 @@ class productController1 extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request , string $id)
     {
-        //
+        if(!empty($id)){
+
+            CrudModel::dataDelete('product', ['id' => $id]);
+        }
+
+        Alert::success('Delete', 'Product delete successfully');
+        
+        return redirect()->route('productListFT');
+        
     }
 }
