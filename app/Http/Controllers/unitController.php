@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\UnitCreate;
+use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Http\Request;
 
 class unitController extends Controller
@@ -24,7 +25,10 @@ class unitController extends Controller
          'status' => 1
       ]);
 
-      return back()->with('success', 'Unit Create successfully');
+
+      Alert::success('success', 'Unit Create successfully');
+
+      return back();
    }
    
 }

@@ -60,7 +60,25 @@ class ProductController1 extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+
+        // dd($request);
+        $request->validate([
+      'dateDate' => ['required'],
+      'categoryName' => ['required', 'string', 'max:255'],
+      'productName' => ['required', 'string', 'max:255'],
+      'unitName' => ['required'],
+      'price' => ['required', 'numeric']
+        ]);
+      $data['entrydate'] = $request->dateDate;
+      $data['category'] = $request->categoryName;
+      $data['productName'] = $request->productName;
+      $data['unit'] = $request->unitName;
+      $data['price'] = $request->price;
+
+        CrudModel::updateData('product', $data, ['id' => $id]);
+
+        Alert::success('Updated', 'Product update successfully');
+        return redirect()->route('productListFT');
     }
 
     /**

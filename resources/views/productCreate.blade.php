@@ -15,7 +15,7 @@ use App\Models\UnitCreate;
         <div class = "container py-4 bg-primary">
 
                     <!-- date name start-->
-                     <div class = "row align-items-center pb-3">
+                    <div class = "row align-items-center pb-3">
                       <div class="col-3 text-center">
                           <span>Entry date</span>
                       </div>

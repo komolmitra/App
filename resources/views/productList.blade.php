@@ -42,7 +42,7 @@
                                     <td>
                                         <a href="{{route('product.edit', $product1->id)}}" class="btn p-1 btn-primary color-white">Edit</a>
 
-                                        <form id="productForm" action="{{route('product.destroy', $product1->id)}}" method ='POST'>
+                                        <form id="productForm" action="{{route('product.destroy', $product1->id)}}" method ='POST' style="display:inline-block">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn p-1 btn-danger">Delete</button>

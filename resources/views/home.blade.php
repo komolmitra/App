@@ -77,7 +77,7 @@
                           <li class="has-submenu">
                                 <a href="#" class="submenu-toggle">Controll Panel</a>
                                 <ul class="submenu">
-                                    <li><a href="#">Create User</a></li>
+                                    <li><a href="{{ route('user.create') }}">Create User</a></li>
                                     <li><a href="#">User List</a></li>
                                 </ul>
                           </li>

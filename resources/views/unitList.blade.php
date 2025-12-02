@@ -15,8 +15,8 @@
                                     <th>SL</th>
                                     <th>Unit</th>
                                     <th>Status</th>
-                                    <th>Edit</th>
-                                    <th>Delete</th>
+                                    <th>Action</th>
+                                    
                                 </tr>       
                             </thead>
 
@@ -27,8 +27,15 @@
                                     <td>{{$key + 1}}</td>
                                     <td>{{$unit->unitName}}</td>
                                     <td>{{$unit->status == 1 ? 'Active' : 'Inactive'}}</td>
-                                    <td><button class="btn p-1 btn-primary color-white">Edit</button></td>
-                                    <td><button class="btn p-1 btn-danger">Delete</button></td>
+                                    <td>
+                                        <a href="{{route('unit.edit', $unit->id)}}" class="btn p-1 btn-primary color-white">Edit</a>
+
+                                        <form id="destroyForm" action="{{ route('unit.destroy', $unit->id) }}" method="POST" style="display: inline-block">
+                                            @csrf
+                                            @method('DELETE')
+                                           <button type="submit" class="btn p-1 btn-danger">Delete</button>
+                                        </form>
+                                </td>
                                 </tr>
                                   @endforeach
                             </tbody>

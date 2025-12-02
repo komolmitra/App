@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class CrudModel extends Model
 {
+
+    public static function createData($table,$data){
+
+        return true;
+    }
+
     public static function dataDelete($table, $where){
         // dd( $table);
         $data['status'] = 0;
@@ -27,4 +33,6 @@ class CrudModel extends Model
         DB::table($table)->where($where)->update($data);
         return true;
     }
+
+
 }

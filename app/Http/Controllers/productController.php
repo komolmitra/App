@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 use App\Models\CreateProduct;
+
 use Illuminate\Http\Request;
 use Ramsey\Uuid\Type\Decimal;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class productController extends Controller
 {
@@ -33,7 +35,9 @@ class productController extends Controller
                     'status' =>	1
          ]);
 
-        return back()->with('success', 'product insert successfully');
+         Alert::success("Created", "product insert successfully");
+
+        return redirect()->route('productCreate');
        
     }
 }

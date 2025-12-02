@@ -10,6 +10,8 @@ use App\Http\Controllers\unitListController;
 use App\Http\Controllers\productListController;
 use App\Http\Controllers\CategoryController1;
 use App\Http\Controllers\ProductController1;
+use App\Http\Controllers\unitController1;
+use App\Http\Controllers\UserController;
 
 
    
@@ -41,4 +43,7 @@ Route:: get("/productList", [productListController::class, 'productListF'])->nam
 
 Route::resource('category', CategoryController1::class);
 Route::resource('product', ProductController1::class); 
+Route::resource('unit', unitController1::class);
+Route::resource('user', UserController::class);
+
 });

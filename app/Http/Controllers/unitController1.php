@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CrudModel;
+use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Http\Request;
 
-class productController1 extends Controller
+class unitController1 extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -43,7 +45,12 @@ class productController1 extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $single = CrudModel::findData('unit', ['id' => $id]);
+
+        $data['alldata'] = $single;
+
+        return view('editUnit', compact('data'));
+
     }
 
     /**
@@ -51,7 +58,17 @@ class productController1 extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'unitName' => ['required']
+        ]);
+
+        $data['unitName'] = $request->unitName;
+        
+
+        CrudModel::updateData('unit', $data, ['id' => $id]);
+
+        Alert::success('Update', 'unit updated successfully!');
+        return redirect()->route('unitList');
     }
 
     /**
@@ -59,6 +76,9 @@ class productController1 extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        CrudModel::dataDelete('unit', ['id' => $id]);
+
+        Alert::success('Delete', 'Unit delete successfully!');
+        return redirect()->route('unitList');
     }
 }

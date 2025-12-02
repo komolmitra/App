@@ -2,8 +2,8 @@
 namespace App\Http\Controllers;
 use App\Models\CreateCategory;
 
+use RealRashid\SweetAlert\Facades\Alert;
 
-use Illuminate\Console\View\Components\Alert;
 use Illuminate\Http\Request;
 use Pest\ArchPresets\Php;
 use function Laravel\Prompts\alert;
@@ -25,7 +25,9 @@ class categoryCotroller extends Controller
         'status' => 1
       ]);
 
-      return back()->with('success', 'Category created successfully!');
+      Alert::success('Created', 'Category created successfully!');
+
+      return redirect()->route('categoryCreate');
  
 }
 
