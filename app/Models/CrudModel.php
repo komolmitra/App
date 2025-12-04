@@ -8,7 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class CrudModel extends Model
 {
 
-    public static function createData($table,$data){
+    public static function saveData($table,$data){
+
+        $data['status'] = 1;
+
+        DB::table($table)->insert($data);
 
         return true;
     }
@@ -17,7 +21,7 @@ class CrudModel extends Model
         // dd( $table);
         $data['status'] = 0;
         // DB:: table($table)->where($where)->update($data);
-        DB:: table($table)->where($where)->delete();
+        DB:: table($table)->where($where)->update($data);
         return true;
     }
 
@@ -32,6 +36,15 @@ class CrudModel extends Model
     public static function updateData($table, $data, $where){
         DB::table($table)->where($where)->update($data);
         return true;
+    }
+
+    public static function userList($table, $where){
+
+        $result = DB::table($table)->where($where)->get();
+
+        
+
+        return $result;
     }
 
 

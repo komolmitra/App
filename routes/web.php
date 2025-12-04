@@ -12,6 +12,7 @@ use App\Http\Controllers\CategoryController1;
 use App\Http\Controllers\ProductController1;
 use App\Http\Controllers\unitController1;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\sellController;
 
 
    
@@ -45,5 +46,6 @@ Route::resource('category', CategoryController1::class);
 Route::resource('product', ProductController1::class); 
 Route::resource('unit', unitController1::class);
 Route::resource('user', UserController::class);
+Route::resource('sell', sellController::class);
 
 });

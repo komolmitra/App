@@ -48,7 +48,7 @@
                           <li class="has-submenu">
                                 <a href="#" class="submenu-toggle">Sele</a>
                                 <ul class="submenu">
-                                    <li><a href="#">Sele Create</a></li>
+                                    <li><a href="{{ route('sell.index') }}">Sele Create</a></li>
                                     <li><a href="#">Sele Details</a></li>
                                 </ul>
                           </li>
@@ -78,7 +78,7 @@
                                 <a href="#" class="submenu-toggle">Controll Panel</a>
                                 <ul class="submenu">
                                     <li><a href="{{ route('user.create') }}">Create User</a></li>
-                                    <li><a href="#">User List</a></li>
+                                    <li><a href="{{ route('user.index') }}">User List</a></li>
                                 </ul>
                           </li>
                             

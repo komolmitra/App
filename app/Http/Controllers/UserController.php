@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\CrudModel;
+use RealRashid\SweetAlert\Facades\Alert;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
 {
@@ -12,7 +14,12 @@ class UserController extends Controller
      */
     public function index()
     {
-        //
+        $data = CrudModel::userList('users', ['status' => '1']);
+     
+
+        // dd($data);
+
+        return view('user.index', compact('data'));
     }
 
     /**
@@ -20,8 +27,9 @@ class UserController extends Controller
      */
     public function create()
     {
-        CrudModel::createData();
         return view('user.userCreate');
+
+        
     }
 
     /**
@@ -29,7 +37,15 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        $data['name'] = $request->username;
+        $data['password'] = $request->password;
+
+        CrudModel::saveData('users', $data);
+
+        Alert::success('Created','User created successfully!');
+
+        return redirect()->route('user.create');
     }
 
     /**
@@ -45,7 +61,11 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        //
+
+        $data = CrudModel::findData('users', ['id' => $id]);
+
+        // dd($data);
+        return view('user.userEdit', compact('data'));
     }
 
     /**
@@ -53,7 +73,13 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $data['name'] = $request->username;
+        $data['password'] = $request->password;
+        CrudModel::updateData('users', $data, ['id' => $id]);
+
+        Alert::success('Updated', 'user updaeted successfully!');
+
+        return redirect()->route('user.index');
     }
 
     /**
@@ -61,6 +87,12 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        CrudModel::dataDelete('users', ['id' => $id]);
+
+        Alert::success('Deleted', 'user deleted successfully!');
+
+        return redirect()->route('user.index');
     }
+
+
 }

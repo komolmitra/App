@@ -1,9 +1,10 @@
 @extends('home')
 
 @section('cateContent')
-<form action="" method = "">
+<form id="userForm" action="{{ route('user.store') }}" method = "POST">
 
     @csrf
+    @method('POST')
         <div class = "container py-4 bg-primary">
 
                     <div class = "row align-items-center mb-4">
@@ -11,7 +12,13 @@
                                  <span>username</span>
                             </div>
                             <div class="col-6">
-                                 <input class="form-control" type="text" name = "username" placeholder="Enter username" aria-label="default input example">
+                                 <input class="form-control @error('username') is-invalid @enderror" type="text" name = "username" placeholder="Enter username" aria-label="default input example" required>
+
+                                               @error('username')
+                                                    <span class="error invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
                             </div>
 
                             <div class="col-3">   
@@ -24,8 +31,13 @@
                                  <span>password</span>
                             </div>
                             <div class="col-6">
-                                 <input class="form-control" type="text" name = "password" placeholder="Enter password" aria-label="default input example">
-                            </div>
+                                 <input class="form-control @error('password') is-invalid @enderror" type="number" name = "password" placeholder="Enter password" aria-label="default input example" required>
+                                               @error('password')
+                                                    <span class="error invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                              </div>
 
                             <div class="col-3"> 
                                 <input type="submit" value = 'create' class="p-2 "> 
@@ -38,10 +50,6 @@
 
 </form>
 
-@if(session('success'))
-<script>
-    alert("{{session('success')}}")
-</script>
-@endif
+
 
 @endsection
