@@ -4,13 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Models\CreateCategory;
+
 class sellController extends Controller
 {
     
     public function index()
     {
+        $categories = CreateCategory::all();
         
-        return view('sell.sellImage');
+        return view('sell.sellImage', compact('categories'));
     }
 
     
