@@ -3,6 +3,10 @@
 @section('cateContent')
 
 
+{{-- {{ dd($data) }} --}}
+
+<link href="{{ asset('plugins/select2/css/select2.min.css') }}" rel="stylesheet" />
+<script src="{{ asset('plugins/select2/js/select2.full.min.js') }}"></script>
 
 <!-- Styles -->
 <style>
@@ -56,17 +60,18 @@
     align-items: center;
 }
 
-.inputId{
-  height: 80%;
-  width: 90%;
-  padding: 2%;
+.input{
+    width:90%;
+    padding: 0.5%;
 }
+
+
 .companySlogan{
     height: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: aqua;
+  
     
 }
 .total{
@@ -75,14 +80,17 @@
     justify-content: flex-end;
     align-items: center;
     height: 50%;
-    background-color: rgb(211, 109, 14);
+ 
     font-size:x-large;
-  
-  
+
 }
 .total span{
   font-weight: bold;
 }
+
+
+
+
 
 </style>
 
@@ -96,7 +104,7 @@
 
             <div class="scrollable">
                 <ul class="text-center">
-                    @foreach($categories as $cat)
+                    @foreach($data['categories'] as $cat)
                         <li>
                             <button 
                                 class="wth mb-1 open-category btn btn-dark btn-block" 
@@ -119,11 +127,30 @@
         <div class="pdPartTop TP">
            <div class="searchingPart col-12 bg-dark d-flex">
 
-                <div class="PcodePart col-5">
-                    <input type="text" placeholder="pcode" class="inputId">
+                <div class="PcodePart col-4">
+                    <select class="select2" id="pcode">
+                        <option value="">select pcode</option>
+
+                        @foreach ($data['product'] as $pcode)
+
+                        <option value="{{ $pcode->pcode }}">{{ $pcode->pcode }}</option>
+                        
+                        @endforeach
+                    </select>
                 </div>
-                <div class="PnamePart col-7">
-                    <input type="text" placeholder="pname" class="inputId">
+
+
+
+
+                <div class="PnamePart col-8">
+                    <select class="input select2 " id = "pname">
+                        <option>select product</option>
+                        @foreach ($data['product'] as $prod)
+                        <option value="{{ $prod->id }}">{{$prod->productName}}</option>
+
+                        @endforeach
+
+                    </select>
                 </div>
 
 
@@ -147,43 +174,9 @@
 
                 <tbody>
                     <tr><td>tg</td><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
-                    <tr><td>tg</td></tr>
+                  
+
+
                 </tbody>
             </table>
 
@@ -242,7 +235,6 @@ $(document).ready(function() {
         let catId = $(this).data('id');
         let catName = $(this).data('categoryname');
 
-        $('.categoryHeader').html(catName);
 
         var url = "{{route('salers.catproduct', ':id')  }}";
         url = url.replace(':id', catName);
@@ -262,13 +254,66 @@ $(document).ready(function() {
 
                 });
 
-
-       
-        
-        // Show the modal
         $('#categoryModal').modal('show');
     });
+
+
+
+
+
+$('#pname').select2({
+   width: '90%',
+    placeholder: 'Select product'
 });
+
+
+$('#pcode').select2({
+   width: '90%',
+    placeholder: 'Select pcode'
+});
+
+
+});
+
 </script>
+
+
+
+
+<script>
+
+    $('#pcode').on('change', function(){
+    let productCode = $(this).val();
+    alert(productCode);
+   
+})
+
+</script>
+
+
+
+
+<script>
+
+$('#pname').on('change', function(){
+    let productNmae = $(this).val();
+    alert(productNmae);
+})
+
+</script>
+
+
+
+
+<script>
+    $(document).on('click', '.productByCat', function(){
+        let productId = $(this).data('pid');
+        alert(productId);
+    })
+</script>
+
+
+
+
 
 @endsection

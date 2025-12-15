@@ -33,6 +33,14 @@ class CrudModel extends Model
         return $query->first();
     }
 
+        public static function findData1($table, $where=[], $orderBy= [] ){
+        $query = DB::table($table)->where($where);
+        foreach($orderBy as $key => $value){
+            $query->orderBy($key, $value);
+        };
+        return $query->get();
+    }
+
     public static function updateData($table, $data, $where){
         DB::table($table)->where($where)->update($data);
         return true;

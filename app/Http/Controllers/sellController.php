@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CrudModel;
 use Illuminate\Http\Request;
 
 use App\Models\CreateCategory;
@@ -12,8 +13,15 @@ class sellController extends Controller
     public function index()
     {
         $categories = CreateCategory::all();
+
+        $product = CrudModel::findData1('product');
+
+        $data['categories'] = $categories;
+        $data['product'] = $product;
+
+        // dd($data);
         
-        return view('sell.sellImage', compact('categories'));
+        return view('sell.sellImage', compact('data'));
     }
 
     

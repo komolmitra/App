@@ -14,6 +14,8 @@ use App\Http\Controllers\unitController1;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\sellController;
 use App\Http\Controllers\SallersController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\OutletController;
 
 
    
@@ -48,6 +50,8 @@ Route::resource('product', ProductController1::class);
 Route::resource('unit', unitController1::class);
 Route::resource('user', UserController::class);
 Route::resource('sell', sellController::class);
+Route::resource('company', CompanyController::class);
+Route::resource('outlet', OutletController::class);
 
 
 Route::get('/catproduct/{id}', [SallersController::class, 'catproduct'])->name('salers.catproduct');

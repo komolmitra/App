@@ -87,8 +87,17 @@
                                     <li><a href="{{ route('user.index') }}">User List</a></li>
                                 </ul>
                           </li>
-                            
-                            
+
+
+                          <li class="has-submenu">
+                                <a href="#" class="submenu-toggle">Company Setup</a>
+                                <ul class="submenu">
+                                    <li><a href="{{ route('company.create') }}">Company Setup</a></li>
+                                    <li><a href="{{ route('outlet.create') }}">Add outlet</a></li>
+                                    <li><a href="{{ route('outlet.index') }}">outList</a></li>
+                                </ul>
+                          </li>
+                           
                         </ul> 
 
 
