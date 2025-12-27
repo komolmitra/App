@@ -12,8 +12,9 @@ class CreateProduct extends Model
     protected $fillable = [
         
         'entrydate',
-        'category',
+        'categoryId',
         'productName',
+        'pcode',
         'unit',
         'price',
         'balance',

@@ -146,7 +146,15 @@
                     <select class="input select2 " id = "pname">
                         <option>select product</option>
                         @foreach ($data['product'] as $prod)
-                        <option value="{{ $prod->id }}">{{$prod->productName}}</option>
+                        <option value="{{ $prod->id }}"
+                            data-id = "{{ $prod->id }}"
+                            data-category = "{{ $prod->category }}"
+                            data-pcode= "{{ $prod->pcode }}"
+                            data-productName = "{{ $prod->productName }}"
+                            data-unit = "{{ $prod->unit }}"
+                            data-price = "{{ $prod->price }}"                            
+                            >
+                            {{$prod->productName}}</option>
 
                         @endforeach
 
@@ -283,8 +291,19 @@ $('#pcode').select2({
 <script>
 
     $('#pcode').on('change', function(){
-    let productCode = $(this).val();
-    alert(productCode);
+    let selectedOption = $(this).find('option:selected');
+
+    let id = selectedOption.data('id');
+    let pcode = selectedOption.data('pcode');
+    let category = selectedOption.data('category');
+    let productName = selectedOption.data('productName');
+    let unit = selectedOption.data('unit');
+    let price = selectedOption.data('price');
+
+    alert(id + "" + pcode + "" + category + "" + productName + "" + unit + "" + price);
+    
+    
+    // addToCard();
    
 })
 
